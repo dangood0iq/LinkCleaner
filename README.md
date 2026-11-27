@@ -1,26 +1,20 @@
 # Link Cleaner
 
-[Русский](README.ru.md)
+[English](README.en.md)
 
-Link Cleaner is a small Windows utility that removes common tracking parameters from a URL before you share it. It runs locally and works offline.
+Link Cleaner — утилита для Windows, которая удаляет распространённые метки отслеживания из ссылок перед отправкой. Работает локально, без аккаунта и интернета.
 
-![Link Cleaner showing a URL before and after removing utm_source and fbclid](docs/screenshot.png)
+![Окно Link Cleaner после удаления рекламных меток](docs/screenshot.png)
 
-| Before | After |
-| --- | --- |
-| `https://example.com/article?id=42&utm_source=chat&fbclid=abc#comments` | `https://example.com/article?id=42#comments` |
+Вставьте полную ссылку, нажмите **Очистить ссылку**, затем **Копировать**. Утилита покажет удалённые метки. Остальные параметры и фрагмент после `#` сохраняются.
 
-Paste one complete HTTP or HTTPS URL, click **Очистить ссылку** (Clean link), then **Копировать** (Copy). The current interface is in Russian.
+## Сборка и запуск
 
-The app lists the parameters it removes, including `utm_*`, `fbclid`, and `gclid`. It preserves other parameters, their order, and the URL fragment. URLs with recognized signature parameters stay intact.
-
-## Build and run
-
-Requires Windows and .NET Framework 4.8. Open PowerShell in the repository folder:
+Требуются Windows и .NET Framework 4.8. Откройте PowerShell в папке проекта:
 
 ```powershell
 powershell.exe -NoProfile -ExecutionPolicy Bypass -File .\build.ps1 -Test
 .\dist\LinkCleaner.exe
 ```
 
-Use `-Test` to run the URL parsing tests and a smoke test of the desktop window. The project uses C# and Windows Forms and has no third-party dependencies.
+Флаг `-Test` запускает тесты обработки ссылок и проверку окна.
